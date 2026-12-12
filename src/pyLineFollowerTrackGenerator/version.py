@@ -69,7 +69,7 @@ def init_from_metadata():
         my_metadata.get('Author') or author_name,\
         author_email,\
         repository,\
-        my_metadata['License']
+        my_metadata['License-Expression']
 
 def init_from_toml():
     """Initialize dunders from pypackage.toml file
@@ -90,7 +90,7 @@ def init_from_toml():
         data["project"]["authors"][0]["name"],\
         data["project"]["authors"][0]["email"],\
         data["project"]["urls"]["repository"],\
-        data["project"]["license"]["text"]
+        data["project"]["license"]
 
 ################################################################################
 # Main

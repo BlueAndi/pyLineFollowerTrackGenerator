@@ -14,7 +14,7 @@ from pyLineFollowerTrackGenerator.nodes.ContactProperties import ContactProperti
 from pyLineFollowerTrackGenerator.nodes.ImmersionProperties import ImmersionProperties
 from pyLineFollowerTrackGenerator.nodes.LinearMotor import LinearMotor
 from pyLineFollowerTrackGenerator.nodes.RotationalMotor import RotationalMotor
-from pyLineFollowerTrackGenerator.version import init_from_metadata
+from pyLineFollowerTrackGenerator.version import init_from_metadata, init_from_toml
 
 
 @pytest.mark.parametrize("command", ["simple", "etrack", "grid"])
@@ -69,8 +69,12 @@ def test_installed_metadata_with_combined_author_email(monkeypatch):
     metadata["Author-email"] = "Example Author <author@example.com>"
     metadata["Project-URL"] = "documentation, https://example.com/docs"
     metadata["Project-URL"] = "repository, https://example.com/repo"
-    metadata["License"] = "MIT"
+    metadata["License-Expression"] = "MIT"
     monkeypatch.setattr("pyLineFollowerTrackGenerator.version.meta.metadata", lambda _: metadata)
     assert init_from_metadata() == (
         "1.0", "Example Author", "author@example.com", "https://example.com/repo", "MIT"
     )
+
+
+def test_source_metadata_uses_license_expression():
+    assert init_from_toml()[-1] == "MIT"
