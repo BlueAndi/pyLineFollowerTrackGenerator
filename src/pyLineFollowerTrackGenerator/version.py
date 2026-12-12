@@ -27,8 +27,7 @@
 ################################################################################
 import importlib.metadata as meta
 import pathlib
-
-import toml
+import tomllib
 
 ################################################################################
 # Variables
@@ -76,7 +75,8 @@ def init_from_toml():
 
     dist_dir = pathlib.Path(__file__).resolve().parents[2]
     toml_file = pathlib.Path.joinpath(dist_dir, "pyproject.toml")
-    data = toml.load(toml_file)
+    with toml_file.open("rb") as toml_handle:
+        data = tomllib.load(toml_handle)
 
     return \
         data["project"]["version"],\

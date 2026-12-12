@@ -11,3 +11,6 @@ ignore-docstrings=yes
 
 # Ignore imports when computing similarities.
 ignore-imports=no
+
+[MESSAGES CONTROL]
+disable=too-many-positional-arguments
