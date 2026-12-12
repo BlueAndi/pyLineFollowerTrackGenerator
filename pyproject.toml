@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pyLineFollowerTrackGenerator"
-version = "1.0.0"
+version = "2.0.0"
 description = "A CLI tool to generate a Webots world with a random line follower track."
 readme = "README.md"
 requires-python = ">=3.11"
