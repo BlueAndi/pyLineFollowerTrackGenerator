@@ -5,8 +5,8 @@
 import urllib.request
 import re
 
-WEBOTS_VERSION = "R2025a"
-WEBOTS_DOCS_REFERENCE_URL = "https://raw.githubusercontent.com/cyberbotics/webots/master/docs/reference" # pylint: disable=line-too-long
+WEBOTS_VERSION = "R2027a"
+WEBOTS_DOCS_REFERENCE_URL = f"https://raw.githubusercontent.com/cyberbotics/webots/{WEBOTS_VERSION}/docs/reference" # pylint: disable=line-too-long
 
 def get_file_from_url(url: str) -> str:
     """Get file from given URL.
@@ -120,7 +120,7 @@ def get_fields_from_code(code: str) -> tuple[str, str, str]:
             pattern = re.compile(r'''((?:[^ "']|"[^"]*"|'[^']*')+)''')
             values = pattern.split(field_value)[1::2]
 
-            if len(values) > 1:
+            if len(values) > 1 or (field_type == "MFFloat" and len(values) == 1):
                 field_value = "[ "
                 for index, value in enumerate(values):
                     if index > 0:

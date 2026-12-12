@@ -28,6 +28,7 @@
 import importlib.metadata as meta
 import pathlib
 import tomllib
+from email.utils import parseaddr
 
 ################################################################################
 # Variables
@@ -56,12 +57,18 @@ def init_from_metadata():
     """
 
     my_metadata = meta.metadata('pyLineFollowerTrackGenerator')
+    author_name, author_email = parseaddr(my_metadata['Author-email'])
+    repository = next(
+        value.removeprefix("repository, ")
+        for value in my_metadata.get_all('Project-URL')
+        if value.startswith("repository, ")
+    )
 
     return \
         my_metadata['Version'],\
-        my_metadata['Author'],\
-        my_metadata['Author-email'],\
-        my_metadata['Project-URL'].replace("repository, ", ""),\
+        my_metadata.get('Author') or author_name,\
+        author_email,\
+        repository,\
         my_metadata['License']
 
 def init_from_toml():

@@ -14,7 +14,7 @@ class RotationalMotor(Node): # pylint: disable=too-few-public-methods
     def __init__(self) -> None:
         super().__init__("RotationalMotor")
         self.add_fields([
-            SFString("name", [ "rotational, motor" ]),
+            SFString("name", "rotational motor"),
             SFFloat("maxTorque", 10),
-            SFString("sound", "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/sounds/rotational_motor.wav") # pylint: disable=line-too-long
+            SFString("sound", "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/default/worlds/sounds/rotational_motor.wav") # pylint: disable=line-too-long
         ])
